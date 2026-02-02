@@ -1,0 +1,84 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" version="29.3.6">
+  <diagram name="Страница-1" id="_bF_Yu-ExRxs6yCb1auh">
+    <mxGraphModel dx="1426" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;" value="Read orders list" vertex="1">
+          <mxGeometry height="30" width="300" x="60" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="Operator opens list" vertex="1">
+          <mxGeometry height="50" width="260" x="50" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="MES UI -&gt; MES API&#xa;GET /orders?status=NEW&amp;page=1" vertex="1">
+          <mxGeometry height="60" width="260" x="50" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="MES API -&gt; Cache&#xa;GET cache key" vertex="1">
+          <mxGeometry height="60" width="260" x="50" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="Cache miss" vertex="1">
+          <mxGeometry height="50" width="260" x="50" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="MES API -&gt; MES DB&#xa;SELECT orders" vertex="1">
+          <mxGeometry height="60" width="260" x="50" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="MES API -&gt; Cache&#xa;SET cache key (TTL)" vertex="1">
+          <mxGeometry height="60" width="260" x="50" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="MES API -&gt; MES UI&#xa;Orders list" vertex="1">
+          <mxGeometry height="60" width="260" x="50" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="title2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;" value="Update order status" vertex="1">
+          <mxGeometry height="30" width="300" x="420" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="u1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="Operator takes order" vertex="1">
+          <mxGeometry height="50" width="260" x="420" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="u2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="MES UI -&gt; MES API&#xa;POST /orders/{id}/status" vertex="1">
+          <mxGeometry height="60" width="260" x="420" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="u3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="MES API -&gt; MES DB&#xa;UPDATE orders" vertex="1">
+          <mxGeometry height="60" width="260" x="420" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="u4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="MES API -&gt; Cache&#xa;Invalidate cache key" vertex="1">
+          <mxGeometry height="60" width="260" x="420" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="u5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;" value="MES API -&gt; MES UI&#xa;OK" vertex="1">
+          <mxGeometry height="60" width="260" x="420" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="re1" edge="1" parent="1" source="r1" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;" target="r2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re2" edge="1" parent="1" source="r2" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;" target="r3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re3" edge="1" parent="1" source="r3" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;" target="r4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re4" edge="1" parent="1" source="r4" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;" target="r5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re5" edge="1" parent="1" source="r5" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;" target="r6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="re6" edge="1" parent="1" source="r6" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;" target="r7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ue1" edge="1" parent="1" source="u1" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;" target="u2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ue2" edge="1" parent="1" source="u2" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;" target="u3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ue3" edge="1" parent="1" source="u3" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;" target="u4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ue4" edge="1" parent="1" source="u4" style="endArrow=blockThin;endFill=1;html=1;strokeColor=#000000;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="u5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="550" y="390" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
